@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
 
   /* ---------- CONTENT ---------- */
   pageTitle: "ABOUBAKR | Freelancer",
-  logo: "logo.svg",            // change to "logo.jpg" or "logo.png" after uploading your photo
+  logo: "logo.png1",            // change to "logo.jpg" or "logo.png" after uploading your photo
   name: "ABOUBAKR",
   tagline: "Freelancer",
 
