@@ -1,0 +1,185 @@
+/* All colors/fonts come from config.js via CSS variables. You normally don't need to edit this file. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--body-font, "Lato", sans-serif);
+  color: var(--name-color, #fff);
+  background: #111;
+  overflow-x: hidden;
+}
+
+/* ---------- Background ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.bg.animated {
+  background-size: 300% 300%;
+  animation: bgshift var(--bg-speed, 18s) ease infinite;
+}
+.bg.blur { transform: scale(1.1); }
+
+@keyframes bgshift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.overlay { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+
+/* ---------- Floating dots ---------- */
+.dots { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--dot-color, #fff);
+  opacity: 0;
+  animation: twinkle var(--dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50%      { opacity: .55; transform: translateY(-8px); }
+}
+
+/* ---------- Layout ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 48px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: var(--logo-size, 140px);
+  height: var(--logo-size, 140px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--logo-border, #fff);
+  box-shadow: 0 0 45px var(--logo-glow, rgba(255,255,255,.3));
+  background: rgba(255,255,255,.06);
+  animation: fadeUp .7s ease both;
+}
+
+.name {
+  margin-top: 28px;
+  text-align: center;
+  font-family: var(--name-font, "Roboto", sans-serif);
+  font-weight: var(--name-weight, 800);
+  font-size: clamp(28px, 8vw, 42px);
+  line-height: 1.15;
+  color: var(--name-color, #fff);
+  text-shadow: var(--name-shadow, none);
+  animation: fadeUp .7s .1s ease both;
+}
+
+.tagline {
+  margin-top: 14px;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--tagline-color, #fff);
+  text-shadow: var(--name-shadow, none);
+  animation: fadeUp .7s .2s ease both;
+}
+.tagline:empty { display: none; }
+
+/* ---------- Buttons ---------- */
+.links {
+  width: 100%;
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 66px;
+  padding: 14px 24px;
+  border-radius: var(--btn-radius, 999px);
+  border: 2px solid var(--btn-border, transparent);
+  background: var(--btn-bg, #fff);
+  color: var(--btn-text, #111);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 24px var(--btn-shadow, rgba(0,0,0,.25));
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  opacity: 0;
+  animation: fadeUp .6s ease forwards;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--btn-hover-bg, var(--btn-bg));
+  color: var(--btn-hover-text, var(--btn-text));
+  outline: none;
+}
+
+.links[data-hover="lift"]  .btn:hover { transform: translateY(-4px); }
+.links[data-hover="scale"] .btn:hover { transform: scale(1.03); }
+.links[data-hover="glow"]  .btn:hover { box-shadow: 0 0 28px var(--btn-hover-glow, rgba(255,255,255,.55)); }
+.links[data-hover="none"]  .btn:hover { transform: none; }
+
+.btn:active { transform: scale(.98); }
+
+.ico {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  line-height: 1;
+}
+.ico svg, .ico img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+
+.txt { display: flex; flex-direction: column; min-width: 0; }
+.lbl { line-height: 1.2; }
+.sub {
+  margin-top: 3px;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--btn-sub, inherit);
+  opacity: .85;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: auto;
+  padding-top: 44px;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--footer-color, rgba(255,255,255,.7));
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .btn, .logo, .name, .tagline { opacity: 1 !important; }
+}
