@@ -6,13 +6,13 @@
 window.SITE_CONFIG = {
 
   /* ---------- 1) CONTENT ---------- */
-  pageTitle: "YAYA PARFUME",            // text shown in the browser tab
-  logo: "logo.svg",                     // your photo/logo file (put it in the same folder) or a full https:// link
-  name: "YAYA PARFUME",                 // big title under the photo
-  tagline: "Premium perfumes & fragrances", // small line under the title ("" to hide it)
+  pageTitle: "NEXLINK-DZ",            // text shown in the browser tab
+  logo: "logo.png",                     // your photo/logo file (put it in the same folder) or a full https:// link
+  name: "ABOUBAKR",                 // big title under the photo
+  tagline: "Freelancer & Web Designer", // small line under the title ("" to hide it)
 
   /* ---------- 2) FOOTER (copyright) ---------- */
-  footer: "© {year} YAYA PARFUME. All rights reserved.", // {year} updates by itself
+  footer: "© {year} NEXLINK DZ. All rights reserved.", // {year} updates by itself
 
   /* ---------- 3) BUTTONS ----------
      label     : text on the button
@@ -47,21 +47,30 @@ window.SITE_CONFIG = {
   /* ---------- 4) THEME ----------
      Pick a ready-made look: "gold", "burgundy", "pink", "glass", "cream"
      …or edit any theme below, or copy one and give it your own name.            */
-  activeTheme: "gold",
-
-  themes: {
-
-    /* ---- GOLD (dark brown → gold, gold buttons) ---- */
-    gold: {
+  activeTheme: "mytheme",
+    mytheme: {
       background: {
-        type: "gradient",                // "gradient" or "image"
-        colors: ["#120d07", "#3a2410", "#6b4a1f"], // 2 or more colors
-        angle: 135,                      // direction of the gradient in degrees
-        animated: true,                  // slow moving gradient (false = still)
-        speed: 18,                       // seconds for one cycle (bigger = slower)
-        // For a photo background, use instead:
-        // type: "image", image: "background.jpg", blur: 0, overlay: "#000000", overlayOpacity: 0.45
+        type: "gradient",
+        colors: ["#0d1013", "#16201c", "#0b4a2c"],
+        angle: 160,
+        animated: true,
+        speed: 20
       },
+      dots: { show: true, count: 35, color: "#ffffff" },
+      logo: { size: 140, borderColor: "#d9d4d0", glow: "rgba(20,160,90,.35)" },
+      text: {
+        nameFont: "Poppins", bodyFont: "Lato", nameWeight: 700,
+        nameColor: "#ffffff", taglineColor: "#cfc6c0",
+        nameShadow: "0 0 18px rgba(255,255,255,.35)",
+        footerColor: "rgba(207,198,192,.6)"
+      },
+      button: {
+        background: "#0b5d36", textColor: "#f2ebe6", subtitleColor: "#cfe3d8",
+        borderColor: "#1c8a54", shadowColor: "rgba(0,0,0,.4)", radius: "999px",
+        hoverBackground: "#12804a", hoverTextColor: "#ffffff",
+        hoverEffect: "lift", hoverGlow: "rgba(30,180,100,.5)"
+      }
+    },
       dots: { show: true, count: 45, color: "#ffffff" },  // floating sparkles
       logo: { size: 140, borderColor: "#e8e0d8", glow: "rgba(255,170,80,.35)" },
       text: {
