@@ -5,19 +5,20 @@
 window.SITE_CONFIG = {
 
   /* ---------- CONTENT ---------- */
-  pageTitle: "ABOUBAKR | Freelancer",
+  pageTitle: "AMINE | Freelancer",
   logo: "logo.png1",            // change to "logo.jpg" or "logo.png" after uploading your photo
-  name: "ABOUBAKR",
-  tagline: "Freelancer",
+  name: "AMINE",
+  tagline: "Guendouz",
 
-  footer: "© {year} ABOUBAKR. All rights reserved.",
+  footer: "© {year} AMINE. All rights reserved.",
 
   /* ---------- BUTTONS (replace the links with your real ones) ---------- */
   links: [
-    { label: "Instagram", subtitle: "Follow me", url: "https://instagram.com/yourname", icon: "instagram" },
+    { label: "Instagram", subtitle: "Follow me", url: "https://www.instagram.com/laroserouiba?dmpr=bXJicnRsNXVuaGd6", icon: "instagram" },
     { label: "WhatsApp",  subtitle: "Contact me", url: "https://wa.me/213000000000", icon: "whatsapp" },
     { label: "Email",     subtitle: "Work with me", url: "mailto:you@mail.com", icon: "email" },
     { label: "Phone",     subtitle: "Call me", url: "tel:+213000000000", icon: "phone" }
+    { label: "Facebook",     subtitle: "Follow us", url: "https://www.facebook.com/share/1TWLNZgqVq/?mibextid=wwXIfr", icon: "facebook" }
   ],
 
   /* ---------- THEME ---------- */
